@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portofolio pribadi Tutut Catur Clodiya. Kenali profil, pendidikan, pengalaman, keterampilan, dan karya.">
+<meta name="theme-color" content="#0b1f3a">
+<title>Portofolio | Tutut Catur Clodiya</title>
+<style>
+:root{
+ --navy:#0b1f3a;--blue:#1769e0;--blue2:#4d91ff;--sky:#eaf3ff;
+ --ice:#f5f8ff;--white:#fff;--ink:#17243a;--muted:#66758d;
+ --line:#dce7f7;--shadow:0 18px 50px rgba(20,55,105,.10);--radius:22px
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.7}
+a{color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,231,247,.8)}
+.nav-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-weight:850;letter-spacing:.04em;color:var(--navy);text-decoration:none}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{text-decoration:none;font-size:.9rem;font-weight:650;color:#52627b}
+.nav-links a:hover{color:var(--blue)}
+.menu-btn{display:none;border:0;background:var(--sky);color:var(--navy);border-radius:12px;padding:10px 13px;font-size:1.1rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1f3a 0%,#123e78 58%,#1769e0 100%);color:white;padding:92px 0 100px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.hero:before{width:520px;height:520px;right:-130px;top:-220px}
+.hero:after{width:360px;height:360px;right:60px;bottom:-260px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:65px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:#b9d6ff;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.kicker:before{content:"";width:28px;height:2px;background:#76adff}
+h1{font-size:clamp(2.9rem,7vw,5.8rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0}
+.hero p{max-width:590px;color:#dceaff;font-size:1.1rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 21px;border-radius:999px;text-decoration:none;font-weight:750;transition:.2s}
+.btn-primary{background:white;color:var(--navy)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px #06172d55}
+.btn-ghost{border:1px solid #ffffff70;color:white}
+.profile-frame{width:min(100%,350px);aspect-ratio:4/5;margin:auto;border-radius:48% 48% 28px 28px;padding:10px;background:linear-gradient(145deg,#a9d0ff,#397ce2);box-shadow:0 24px 60px #06172d55;transform:rotate(2deg)}
+.profile-placeholder{width:100%;height:100%;border-radius:inherit;background:linear-gradient(145deg,#dceaff,#9fc4f5);display:grid;place-items:center;text-align:center;color:#17477e;font-weight:800;padding:24px;transform:rotate(-2deg)}
+.profile-frame img{width:100%;height:100%;object-fit:cover;border-radius:inherit;transform:rotate(-2deg)}
+section{padding:82px 0;scroll-margin-top:76px}
+.section-top{margin-bottom:30px}
+.section-top small{color:var(--blue);font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.04em;color:var(--navy);margin:7px 0 12px}
+.section-top p{color:var(--muted);max-width:680px;margin:0}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
+.about-copy,.highlight,.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-copy{padding:30px}
+.about-copy p{margin:0;color:#52627b}
+.highlight{padding:30px;background:linear-gradient(145deg,#e9f2ff,#fff)}
+.highlight h3{margin:0 0 8px;color:var(--blue)}
+.highlight p{margin:0;color:#52627b}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{padding:25px}
+.card h3{margin:0 0 6px;color:var(--navy);font-size:1.12rem}
+.meta{color:var(--blue);font-size:.9rem;font-weight:700;margin-bottom:10px}
+.card p{margin:0;color:#5c6b81}
+.timeline{border-left:2px solid #b7d2fa;margin-left:8px;padding-left:24px}
+.timeline .card{margin-bottom:18px;position:relative}
+.timeline .card:before{content:"";position:absolute;left:-33px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:4px solid #dceaff}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{padding:9px 14px;background:#edf4ff;color:#24569b;border:1px solid #d8e7ff;border-radius:999px;font-size:.9rem;font-weight:650}
+/* HERO SECTION */
+.hero-section {
+    min-height: 620px;
+    background: linear-gradient(120deg, #071b49, #0755a5);
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    color: white;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-label {
+    color: #80c4ff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-text h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.hero-text h2 {
+    font-size: 22px;
+    color: #a9d8ff;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 570px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #e1edff;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #e8f1d9;
+    color: #102d62;
+}
+
+.btn-primary:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid #a9d8ff;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: #ffffff;
+    color: #102d62;
+}
+
+/* FOTO PROFIL */
+.hero-image {
+    width: 310px;
+    height: 390px;
+    flex-shrink: 0;
+    border: 9px solid #3999e8;
+    border-radius: 180px 180px 45px 45px;
+    overflow: hidden;
+    background: #b9dcf7;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 55px 6%;
+    }
+
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-image {
+        width: 230px;
+        height: 290px;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .hero-text h2 {
+        font-size: 19px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+/* Tampilan gambar keterampilan */
+.skill-photo {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 15px;
+    margin: 12px 0 18px;
+    display: block;
+}
+
+.software-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:20px;
+}
+
+.software-item{
+    text-align:center;
+    background:#f5f8ff;
+    padding:15px 8px;
+    border-radius:15px;
+    border:1px solid #dce7f7;
+}
+
+.software-item img{
+    width:65px;
+    height:65px;
+    object-fit:contain;
+}
+
+.software-item p{
+    margin:8px 0 0;
+    font-size:.85rem;
+    font-weight:650;
+    color:#24569b;
+}
+
+@media (max-width: 850px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .software-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .software-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* proyek&portofolio */
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.project-gallery img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: #f5f8ff;
+    border-radius: 12px;
+    border: 1px solid #dce7f7;
+}
+
+.project-gallery img:first-child:nth-last-child(3) {
+    grid-column: span 2;
+    height: 200px;
+}
+
+@media (max-width: 500px) {
+    .project-gallery img {
+        height: 120px;
+    }
+}
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.cert-media {
+    width: 100%;
+    height: 190px;
+    background: #eaf2fa;
+    border: 1px solid #dce7f7;
+    border-radius: 15px;
+    padding: 0;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cert-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    border-radius: 10px;
+}
+
+@media (max-width: 500px) {
+    .cert-media {
+        height: 230px;
+    }
+}
+
+.cert-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2869ad;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cert-link:hover {
+    color: #164779;
+    text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+    .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.project-media,.cert-media{min-height:170px;border:1.5px dashed #a9c7f2;border-radius:16px;background:linear-gradient(135deg,#f2f7ff,#e4efff);display:grid;place-items:center;text-align:center;color:#5275a5;font-weight:700;padding:20px;margin:15px 0}
+.project-media img,.cert-media img{width:100%;max-height:280px;object-fit:contain}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery .card{padding:18px}
+.gallery .cert-media{min-height:190px}
+.contact{background:linear-gradient(125deg,#0b1f3a,#164b91);color:white}
+.contact h2{color:white}.contact .section-top p{color:#c8dcf8}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.contact-item{background:#ffffff12;border:1px solid #ffffff2b;border-radius:16px;padding:18px}
+.contact-item strong{display:block;color:#b9d6ff;margin-bottom:4px}
+.contact-item span{overflow-wrap:anywhere}
+footer{background:#08182d;color:#b9c9df;text-align:center;padding:24px 5%;font-size:.9rem}
+.edit-hint{font-size:.85rem;color:#9db9e3;margin-top:22px}
+[contenteditable="true"]{outline:1px dashed transparent;outline-offset:4px;border-radius:4px}
+[contenteditable="true"]:focus{outline-color:#70a8ff;background:#ffffff12}
+@media(max-width:850px){
+ .nav-inner{min-height:66px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 5%;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}
+ .nav-links.open{display:flex}.hero{padding:65px 0 75px}.hero-grid{grid-template-columns:1fr;gap:40px}.hero-copy{order:2}.profile-frame{order:1;width:min(65%,300px)}
+ .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .container{width:88%}section{padding:62px 0}.grid-2,.contact-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}
+ .hero{padding:48px 0 62px}h1{font-size:clamp(2.8rem,14vw,4.2rem)}.hero p{font-size:1rem}
+ .profile-frame{width:min(72%,260px)}.about-copy,.highlight,.card{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav">
+ <div class="container nav-inner">
+  <a class="logo" href="#home">TUTUT<span>.</span></a>
+  <button class="menu-btn" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#tentang">Tentang</a><a href="#pendidikan">Pendidikan</a><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#proyek">Proyek</a><a href="#sertifikat">Sertifikat</a><a href="#kontak">Kontak</a>
+  </div>
+ </div>
+</nav>
+<!-- HERO SECTION -->
+<section class="hero-section" id="beranda">
+    <div class="hero-content">
+
+        <div class="hero-text">
+            <p class="hero-label">
+                PORTOFOLIO PRIBADI · 2026
+            </p>
+
+            <h1>
+                Tutut Catur<br>
+                Clodiya
+            </h1>
+
+            <h2>Mahasiswa Sistem Informasi</h2>
+
+            <p class="hero-description">
+                Mahasiswa Universitas Teknologi Digital Indonesia
+                yang memiliki ketertarikan pada bidang teknologi
+                informasi, khususnya System Analyst, Data Analyst,
+                Data Science, Web Development, dan Administrasi
+                Sistem. Senang mempelajari hal baru, mengembangkan
+                keterampilan, serta membangun solusi digital yang
+                bermanfaat.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#proyek" class="btn-primary">
+                    Lihat Karya Saya
+                </a>
+
+                <a href="#kontak" class="btn-outline">
+                    Hubungi Saya
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/profil1.png"
+                 alt="Foto Profil Tutut Catur Clodiya">
+        </div>
+
+    </div>
+</section>
+<main>
+<section id="tentang"><div class="container">
+ <div class="section-top"><small>01 · Perkenalan</small><h2>Tentang Saya</h2></div>
+ <div class="about-grid">
+  <div class="about-copy"><p contenteditable="true">Saya merupakan mahasiswi Program Studi Sistem Informasi di Universitas Teknologi Digital Indonesia yang memiliki ketertarikan pada perkembangan teknologi informasi. Saya senang mempelajari hal-hal baru, khususnya yang berkaitan dengan analisis sistem, pengolahan data, dan pengembangan aplikasi. Saya juga memiliki kemampuan berpikir analitis, bekerja sama dalam tim, serta beradaptasi dengan lingkungan dan tantangan baru.</p></div>
+  <div class="highlight"><h3 contenteditable="true">Fokus & Tujuan</h3><p contenteditable="true">Saya berfokus untuk mengembangkan pengetahuan dan keterampilan di bidang System Analyst, Data Analyst, Data Science, Web Development, serta Administrasi Sistem. Melalui proses belajar dan pengalaman yang saya peroleh, saya ingin meningkatkan kemampuan teknis maupun nonteknis, memperluas wawasan, dan mempersiapkan diri untuk berkarier di bidang teknologi informasi secara profesional.</p></div>
+ </div>
+</div></section>
+<section id="pendidikan"><div class="container">
+ <div class="section-top"><small>02 · Latar Belakang</small><h2>Riwayat Pendidikan</h2></div>
+ <div class="grid-2">
+  <article class="card"><h3 contenteditable="true">Perguruan Tinggi</h3><div class="meta" contenteditable="true">Universitas Teknologi Digital Indonesia · Program studi Sistem Informasi · 2024 – sekarang</div><p contenteditable="true">Status: Mahasiswa Aktif</p></article>
+  <article class="card"><h3 contenteditable="true">Pendidikan Sebelumnya</h3><div class="meta" contenteditable="true">SMK Negeri 2 Ponorogo · Jurusan Teknik Komputer dan Jaringan · 2021 - 2024</div></article>
+ </div>
+</div></section>
+<section id="pengalaman"><div class="container">
+ <div class="section-top"><small>03 · Perjalanan</small><h2>Pengalaman & Organisasi</h2></div>
+ <div class="timeline">
+  <article class="card"><h3 contenteditable="true">Pengalaman Kepanitiaan</h3><div class="meta" contenteditable="true">Seminal Nasional · Panitia · 2025</div><p contenteditable="true">Bertanggung jawab dalam membantu mempersiapkan dan mengatur rangkaian kegiatan seminar nasional agar dapat berjalan dengan baik. Pengalaman ini memberikan kesempatan untuk belajar mengenai koordinasi acara, kerja sama tim, pengelolaan waktu, serta tanggung jawab dalam menjalankan tugas kepanitiaan.</p></article>
+  <article class="card"><h3 contenteditable="true">Pengalaman Kepanitiaan</h3><div class="meta" contenteditable="true">Leadership Training Organization · Panitia · 2025</div><p contenteditable="true">Berperan dalam membantu pelaksanaan tugas hubungan masyarakat pada kegiatan Leadership Training Organization. Pengalaman ini memberikan pembelajaran mengenai komunikasi, koordinasi, penyampaian informasi, dan kerja sama dengan berbagai pihak untuk mendukung kelancaran kegiatan.</p></article>
+ </div>
+</div></section>
+<section id="keahlian">
+<div class="container">
+
+    <div class="section-top">
+        <small>04 · Kompetensi</small>
+        <h2>Keterampilan</h2>
+    </div>
+
+    <div class="grid-2">
+
+        <!-- KETERAMPILAN PRIBADI -->
+        <article class="card">
+
+            <h3>Keterampilan Pribadi</h3>
+
+            <img 
+                src="images/personal-skills.jpeg"
+                alt="Keterampilan pribadi"
+                class="skill-photo"
+            >
+
+            <div class="pills">
+                <span class="pill">Analitis dan Sistematis</span>
+                <span class="pill">Komunikasi</span>
+                <span class="pill">Kerja Sama Tim</span>
+                <span class="pill">Manajemen Waktu</span>
+                <span class="pill">Problem Solving</span>
+                <span class="pill">Adaptif</span>
+                <span class="pill">Bertanggung Jawab</span>
+            </div>
+
+        </article>
+
+        <!-- SOFTWARE SKILLS -->
+        <article class="card">
+
+            <h3>Software / Tools</h3>
+
+            <div class="software-grid">
+
+                <div class="software-item">
+                    <img src="images/microsoft-office.png" alt="Microsoft Office">
+                    <p>Microsoft Office</p>
+                </div>
+
+                <div class="software-item">
+                    <img src="images/canva.png" alt="Canva">
+                    <p>Canva</p>
+                </div>
+
+                <div class="software-item">
+                    <img src="images/figma.png" alt="Figma">
+                    <p>Figma</p>
+                </div>
+
+                <div class="software-item">
+                    <img src="images/vscode.png" alt="Visual Studio Code">
+                    <p>Visual Studio Code</p>
+                </div>
+
+                <div class="software-item">
+                    <img src="images/mysql.png" alt="MySQL">
+                    <p>MySQL</p>
+                </div>
+
+                <div class="software-item">
+                    <img src="images/notepad++.png" alt="Notepad++">
+                    <p>Notepad++</p>
+                </div>
+                    <div class="software-item">
+                    <img src="images/capcut.png" alt="CapCut">
+                    <p>CapCut</p>
+                </div>
+                    <div class="software-item">
+                    <img src="images/python.png" alt="Python">
+                    <p>Python</p>
+                </div>
+                    <div class="software-item">
+                    <img src="images/laravel.png" alt="Laravel">
+                    <p>Laravel</p>
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+</div>
+</section>
+<section id="proyek"><div class="container">
+ <div class="section-top"><small>05 · Hasil Karya</small><h2>Proyek & Portofolio</h2></div>
+ <div class="grid-2">
+
+    <!-- PROYEK 1: DATA PASIEN -->
+    <article class="card">
+        <small class="project-label">PROJECT 01</small>
+        <h3>Sistem Informasi Data Pasien</h3>
+
+        <p>
+            Pengembangan aplikasi pengelolaan data pasien yang
+            digunakan untuk membantu proses pencatatan dan
+            pengelolaan informasi pasien secara lebih terstruktur.
+        </p>
+
+        <ul>
+            <li>Menampilkan daftar dan informasi data pasien.</li>
+            <li>Menambahkan data pasien baru.</li>
+            <li>Memperbarui informasi pasien yang telah tersimpan.</li>
+        </ul>
+
+        <div class="pills">
+            <span class="pill">PHP</span>
+            <span class="pill">Laravel</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">CRUD</span>
+        </div>
+
+        <div class="project-gallery">
+            <img src="images/proyek-1-1.png" alt="Data Pasien">
+            <img src="images/proyek-1-2.png" alt="Tambah Pasien">
+            <img src="images/proyek-1-3.png" alt="Update Pasien">
+        </div>
+    </article>
+
+    <!-- PROYEK 2: BEAUTY SALON -->
+    <article class="card">
+        <small class="project-label">PROJECT 02</small>
+        <h3>Sistem Informasi Beauty Salon</h3>
+
+        <p>
+            Pembuatan website Beauty Salon yang digunakan untuk
+            menampilkan informasi layanan salon serta membantu
+            proses pengelolaan pemesanan atau booking pelanggan.
+        </p>
+
+        <ul>
+            <li>Menampilkan halaman beranda Beauty Salon.</li>
+            <li>Menyediakan informasi layanan salon.</li>
+            <li>Mengelola data booking atau pemesanan pelanggan.</li>
+        </ul>
+
+        <div class="pills">
+            <span class="pill">UI/UX</span>
+            <span class="pill">Wireframe</span>
+            <span class="pill">Mockup</span>
+        </div>
+
+        <div class="project-gallery">
+            <img src="images/proyek-2-1.png" alt="Beranda Beauty Salon">
+            <img src="images/proyek-2-2.png" alt="Kelola Booking">
+        </div>
+
+    </article>
+
+    <!-- PROYEK 3: MAJU JAYA COMMERCE -->
+    <article class="card">
+        <small class="project-label">PROJECT 03</small>
+        <h3>Aplikasi Toko Online Maju Jaya Commerce</h3>
+
+        <p>
+            Pengembangan aplikasi toko online Maju Jaya Commerce
+            untuk membantu pengelolaan informasi produk serta
+            menyediakan katalog yang dapat digunakan pelanggan
+            untuk melihat produk yang tersedia.
+        </p>
+
+        <ul>
+            <li>Menampilkan halaman beranda toko online.</li>
+            <li>Menyediakan katalog dan informasi produk.</li>
+            <li>Mendukung pengelolaan data produk dan pengguna.</li>
+        </ul>
+
+        <div class="pills">
+            <span class="pill">PHP</span>
+            <span class="pill">MySQL</span>
+        </div>
+
+        <div class="project-gallery">
+            <img src="images/proyek-3-1.png" alt="Beranda Maju Jaya Commerce">
+            <img src="images/proyek-3-2.png" alt="Katalog Produk">
+        </div>
+
+    </article>
+
+    <!-- PROYEK 4: PROFIL PROGRAM STUDI -->
+    <article class="card">
+        <small class="project-label">PROJECT 04</small>
+        <h3>Sistem Rental Kendaraan / Rentcar</h3>
+
+        <p>
+            Pembuatan website Rental Kendaraan / RentCar
+            yang bertujuan mengelola informasi data kendaraan, pelanggan, 
+            dan penyewaan menggunakan Laravel.
+        </p>
+
+        <ul>
+            <li>Menampilkan halaman dashboard rental kendaraan.</li>
+            <li>Tampilan pengelolaan kendaraan.</li>
+            <li>Menambah data kendaraan.</li>
+        </ul>
+
+        <div class="pills">
+            <span class="pill">Laravel</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">PHP</span>
+        </div>
+
+        <div class="project-gallery">
+            <img src="images/proyek-5-1.png" alt="Dashboard">
+            <img src="images/proyek-5-2.png" alt="Halaman Menambah Kendaraan">
+            <img src="images/proyek-5-3.png" alt="Halaman Melihat Kendaraan">
+        </div>
+
+    </article>
+
+</div>
+   <!-- PROYEK 5: PROFIL PROGRAM STUDI -->
+    <article class="card">
+        <small class="project-label">PROJECT 05</small>
+        <h3>Sistem Informasi Inventaris Barang Laboraturium Komputer</h3>
+
+        <p>
+            Pembuatan website inventaris barang
+            yang bertujuan untuk menggantikan pencatatan inventaris laboratorium komputer 
+            yang sebelumnya manual 
+            menjadi sistem berbasis web menggunakan PHP dan MySQL
+        </p>
+
+        <ul>
+            <li>Menampilkan halaman dashboard.</li>
+            <li>Tampilan pengelolaan barang.</li>
+            <li>Menambah dan menghapus data barang.</li>
+        </ul>
+
+        <div class="pills">
+            <span class="pill">MySQL</span>
+            <span class="pill">PHP</span>
+            <span class="pill">CRUD</span>
+        </div>
+
+        <div class="project-gallery">
+            <img src="images/proyek-6-1.jpg" alt="Dashboard">
+            <img src="images/proyek-6-2.png" alt="Halaman berhasil menambah barang">
+            <img src="images/proyek-6-3.jpg" alt="Mencetak data barang">
+        </div>
+
+    </article>
+
+</div>
+</div>
+</section>
+<section id="sertifikat"><div class="container">
+ <div class="section-top"><small>06 · Pengembangan Diri</small><h2>Sertifikat & Pelatihan</h2></div>
+<div class="cert-grid">
+
+    <!-- SERTIFIKAT 1 -->
+    <article class="card cert-card">
+        <div class="cert-media">
+            <img src="images/sertifikat-1.png" alt="Sertifikat 1">
+        </div>
+        <h3>Sertifikat Pesona UTDI</h3>
+        <div class="meta">Universitas Teknologi Digital Indonesia · 2024</div>
+        <a href="images/sertifikat-1.png"
+           target="_blank"
+           class="cert-link">
+            Lihat Sertifikat ↗
+        </a>
+    </article>
+
+    <!-- SERTIFIKAT 2 -->
+    <article class="card cert-card">
+        <div class="cert-media">
+            <img src="images/sertifikat-2.png" alt="Sertifikat 2">
+        </div>
+        <h3>Sertifikat Kepanitiaan LTO</h3>
+        <div class="meta">Himpunan Mahasiswa Sistem Informasi · 2025</div>
+        <a href="images/sertifikat-2.png"
+           target="_blank"
+           class="cert-link">
+            Lihat Sertifikat ↗
+        </a>
+    </article>
+
+    <!-- SERTIFIKAT 3 -->
+    <article class="card cert-card">
+        <div class="cert-media">
+            <img src="images/sertifikat-3.png" alt="Sertifikat 3">
+        </div>
+        <h3>Sertifikat Seminar Nasional</h3>
+        <div class="meta">Himpunan Mahasiswa Sistem Informasi · 2025</div>
+        <a href="images/sertifikat-3.png"
+           target="_blank"
+           class="cert-link">
+            Lihat Sertifikat ↗
+        </a>
+    </article>
+
+    <!-- SERTIFIKAT 4 -->
+    <article class="card cert-card">
+        <div class="cert-media">
+            <img src="images/sertifikat-4.png" alt="Sertifikat 4">
+        </div>
+        <h3>Sertifikat Bisnis Berbasis Data</h3>
+        <div class="meta">inixindo Jogja · 2025</div>
+        <a href="images/sertifikat-4.png"
+           target="_blank"
+           class="cert-link">
+            Lihat Sertifikat ↗
+        </a>
+    </article>
+
+    <!-- SERTIFIKAT 5 -->
+    <article class="card cert-card">
+        <div class="cert-media">
+            <img src="images/sertifikat-5.png" alt="Sertifikat 5">
+        </div>
+        <h3>Sertifikat Seminar Peluang dan Risiko Keuangan Digital</h3>
+        <div class="meta">Gereja Katolik St. Mikael Pangkalan TNI AU Adisutjipto Yogyakarta dengan Kapanewon Banguntapan Bantul · 2025</div>
+        <a href="images/sertifikat-5.png"
+           target="_blank"
+           class="cert-link">
+            Lihat Sertifikat ↗
+        </a>
+    </article>
+
+    <article class="card cert-card">
+        <div class="cert-media">
+            <img src="images/sertifikat-6.png" alt="Sertifikat 6">
+        </div>
+        <h3>Sertifikat Strategi Audit Sistem Informasi Berbasis Risiko</h3>
+        <div class="meta">inixindo Jogja · 2025</div>
+        <a href="images/sertifikat-6.png"
+           target="_blank"
+           class="cert-link">
+            Lihat Sertifikat ↗
+        </a>
+    </article>
+
+</div>
+</section>
+<section class="contact" id="kontak"><div class="container">
+ <div class="section-top"><small>07 · Mari Terhubung</small><h2>Kontak</h2><p contenteditable="true">Terima kasih telah mengunjungi portofolio saya. Saya terbuka untuk berdiskusi, berkolaborasi, dan mendapatkan kesempatan untuk terus berkembang.</p></div>
+ <div class="contact-grid">
+  <div class="contact-item"><strong>Email</strong><span contenteditable="true">tutut.catur24@students.utdi.ac.id</span></div>
+  <div class="contact-item"><strong>Telepon / WhatsApp</strong><span contenteditable="true">0823-1392-0400</span></div>
+  <div class="contact-item">
+    <strong>GitHub</strong>
+    <a href="https://github.com/tututcatur"
+       target="_blank"
+       rel="noopener noreferrer">
+        github.com/tututcatur
+    </a>
+</div>
+ </div>
+</div></section>
+</main>
+<footer>© 2026 · Portofolio Tutut Catur Clodiya </footer>
+<script>
+function toggleMenu(){
+ const menu=document.getElementById('navLinks');
+ const btn=document.querySelector('.menu-btn');
+ const opened=menu.classList.toggle('open');
+ btn.setAttribute('aria-expanded',opened?'true':'false');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+ document.getElementById('navLinks').classList.remove('open');
+ document.querySelector('.menu-btn').setAttribute('aria-expanded','false');
+}));
+</script>
+</body>
+</html>
